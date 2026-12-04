@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router";
 import { Dialog, DialogPanel, DialogBackdrop } from "@headlessui/react";
 import {
@@ -108,7 +108,13 @@ export default function DashboardLayout() {
 
       <main className="lg:pl-64">
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-          {roleLoading ? <PageLoader label="Loading your workspace" /> : <Outlet />}
+          {roleLoading ? (
+            <PageLoader label="Loading your workspace" />
+          ) : (
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
+          )}
         </div>
       </main>
     </div>

@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import MainLayout from "../layouts/MainLayout";
@@ -7,18 +8,20 @@ import Login from "../pages/auth/Login";
 import GuestRoute from "./GuestRoute";
 import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
-import Overview from "../pages/dashboard/Overview";
 import RoleRoute from "./RoleRoute";
-import WorkSheet from "../pages/dashboard/employee/WorkSheet";
-import PaymentHistory from "../pages/dashboard/employee/PaymentHistory";
-import EmployeeList from "../pages/dashboard/hr/EmployeeList";
-import EmployeeDetails from "../pages/dashboard/hr/EmployeeDetails";
-import Progress from "../pages/dashboard/hr/Progress";
-import AllEmployeeList from "../pages/dashboard/admin/AllEmployeeList";
-import Payroll from "../pages/dashboard/admin/Payroll";
-import Messages from "../pages/dashboard/admin/Messages";
 import ContactUs from "../pages/ContactUs";
 import NotFound from "../pages/NotFound";
+
+// Dashboard pages load on demand, keeping the public pages light.
+const Overview = lazy(() => import("../pages/dashboard/Overview"));
+const WorkSheet = lazy(() => import("../pages/dashboard/employee/WorkSheet"));
+const PaymentHistory = lazy(() => import("../pages/dashboard/employee/PaymentHistory"));
+const EmployeeList = lazy(() => import("../pages/dashboard/hr/EmployeeList"));
+const EmployeeDetails = lazy(() => import("../pages/dashboard/hr/EmployeeDetails"));
+const Progress = lazy(() => import("../pages/dashboard/hr/Progress"));
+const AllEmployeeList = lazy(() => import("../pages/dashboard/admin/AllEmployeeList"));
+const Payroll = lazy(() => import("../pages/dashboard/admin/Payroll"));
+const Messages = lazy(() => import("../pages/dashboard/admin/Messages"));
 
 export const router = createBrowserRouter([
   {
