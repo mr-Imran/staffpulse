@@ -121,3 +121,7 @@
 .hero-swiper .swiper-pagination {
   bottom: 1.75rem !important;
 }
+
+.testimonial-swiper .swiper-pagination-bullet-active {
+  background: #0d8376;
+}
