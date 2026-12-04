@@ -10,6 +10,7 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import Overview from "../pages/dashboard/Overview";
 import RoleRoute from "./RoleRoute";
 import WorkSheet from "../pages/dashboard/employee/WorkSheet";
+import PaymentHistory from "../pages/dashboard/employee/PaymentHistory";
 
 export const router = createBrowserRouter([
   {
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
           { index: true, element: <Overview /> },
           // Employee
           { path: "work-sheet", element: <RoleRoute allow={["employee"]}><WorkSheet /></RoleRoute> },
+          { path: "payment-history", element: <RoleRoute allow={["employee"]}><PaymentHistory /></RoleRoute> },
         ],
       },
     ],
