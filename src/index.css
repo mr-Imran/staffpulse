@@ -1,1 +1,110 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Ink: the deep navy used for text, the navbar and dark sections */
+  --color-ink-50: #f3f6f9;
+  --color-ink-100: #e3e9f0;
+  --color-ink-200: #c6d2de;
+  --color-ink-300: #9aaec2;
+  --color-ink-400: #6b849e;
+  --color-ink-500: #4b6480;
+  --color-ink-600: #364c66;
+  --color-ink-700: #263a52;
+  --color-ink-800: #172a3f;
+  --color-ink-900: #0b1b2b;
+  --color-ink-950: #06111c;
+
+  /* Pulse: the brand teal */
+  --color-pulse-50: #effcf9;
+  --color-pulse-100: #c9f6ec;
+  --color-pulse-200: #94ecd9;
+  --color-pulse-300: #5bdac3;
+  --color-pulse-400: #2dc0aa;
+  --color-pulse-500: #14a491;
+  --color-pulse-600: #0d8376;
+  --color-pulse-700: #0f6960;
+  --color-pulse-800: #10544e;
+  --color-pulse-900: #124641;
+
+  /* Ember: warm accent for highlights and the "fire" action */
+  --color-ember-400: #fb923c;
+  --color-ember-500: #f97316;
+  --color-ember-600: #ea580c;
+
+  --color-canvas: #f5f7f6;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink-900 antialiased;
+  }
+  ::selection {
+    @apply bg-pulse-200 text-ink-900;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pulse-500
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-pulse-600 text-white shadow-sm hover:bg-pulse-700;
+  }
+  .btn-dark {
+    @apply btn bg-ink-900 text-white hover:bg-ink-800;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+  .btn-outline {
+    @apply btn border border-ink-200 bg-white text-ink-800 hover:border-ink-300 hover:bg-ink-50;
+  }
+  .btn-danger {
+    @apply btn bg-ember-500 text-white hover:bg-ember-600;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-700;
+  }
+  .input {
+    @apply block w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900
+      placeholder:text-ink-400 transition
+      focus:border-pulse-500 focus:ring-4 focus:ring-pulse-100 focus:outline-none
+      disabled:bg-ink-50 disabled:text-ink-500;
+  }
+  .input-error {
+    @apply border-ember-500 focus:border-ember-500 focus:ring-ember-400/20;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-ember-600;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100 bg-white shadow-[0_1px_2px_rgb(11_27_43/0.04)];
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.18em] text-pulse-600 uppercase;
+  }
+}
+
+/* react-datepicker: make the input match .input */
+.react-datepicker-wrapper {
+  display: block;
+  width: 100%;
+}
