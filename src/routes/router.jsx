@@ -11,6 +11,7 @@ import Overview from "../pages/dashboard/Overview";
 import RoleRoute from "./RoleRoute";
 import WorkSheet from "../pages/dashboard/employee/WorkSheet";
 import PaymentHistory from "../pages/dashboard/employee/PaymentHistory";
+import EmployeeList from "../pages/dashboard/hr/EmployeeList";
 
 export const router = createBrowserRouter([
   {
@@ -37,6 +38,8 @@ export const router = createBrowserRouter([
           // Employee
           { path: "work-sheet", element: <RoleRoute allow={["employee"]}><WorkSheet /></RoleRoute> },
           { path: "payment-history", element: <RoleRoute allow={["employee"]}><PaymentHistory /></RoleRoute> },
+          // HR
+          { path: "employee-list", element: <RoleRoute allow={["hr"]}><EmployeeList /></RoleRoute> },
         ],
       },
     ],
