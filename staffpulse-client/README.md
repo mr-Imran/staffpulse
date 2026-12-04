@@ -41,8 +41,8 @@ React 19, Vite, React Router, TanStack Query (all GET requests), TanStack Table,
 
 ```bash
 npm install
-cp .env.example .env   # fill in the Firebase, imgbb, Stripe and API values
+cp .env.example .env.local   # fill in the Firebase, imgbb, Stripe and API values
 npm run dev
 ```
 
-The server must be running too (see the server repository). To create the admin, register an account in the app, then run `npm run make-admin -- <email>` in the server folder.
+The API must be running too — from the monorepo root, use `staffpulse-server/` (see that folder's README). To create the admin, register an account in the app, then run `npm run make-admin -- <email>` in the server folder.
