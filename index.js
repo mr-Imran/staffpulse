@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import authRoutes from "./src/routes/auth.routes.js";
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -21,6 +22,8 @@ app.use(express.json());
 app.get("/", (_req, res) => {
   res.send({ name: "StaffPulse API", status: "running" });
 });
+
+app.use(authRoutes);
 
 // 404 + error handlers
 app.use((_req, res) => res.status(404).send({ message: "Route not found" }));
