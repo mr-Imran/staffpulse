@@ -16,6 +16,8 @@ import EmployeeDetails from "../pages/dashboard/hr/EmployeeDetails";
 import Progress from "../pages/dashboard/hr/Progress";
 import AllEmployeeList from "../pages/dashboard/admin/AllEmployeeList";
 import Payroll from "../pages/dashboard/admin/Payroll";
+import Messages from "../pages/dashboard/admin/Messages";
+import ContactUs from "../pages/ContactUs";
 
 export const router = createBrowserRouter([
   {
@@ -26,6 +28,7 @@ export const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           { index: true, element: <Home /> },
+          { path: "contact-us", element: <ContactUs /> },
           { path: "login", element: <GuestRoute><Login /></GuestRoute> },
           { path: "register", element: <GuestRoute><Register /></GuestRoute> },
         ],
@@ -49,6 +52,7 @@ export const router = createBrowserRouter([
           // Admin
           { path: "all-employee-list", element: <RoleRoute allow={["admin"]}><AllEmployeeList /></RoleRoute> },
           { path: "payroll", element: <RoleRoute allow={["admin"]}><Payroll /></RoleRoute> },
+          { path: "messages", element: <RoleRoute allow={["admin"]}><Messages /></RoleRoute> },
         ],
       },
     ],

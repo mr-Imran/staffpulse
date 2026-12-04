@@ -24,3 +24,7 @@ export const fromStored = (iso) => {
   const [y, m, d] = String(iso).slice(0, 10).split("-").map(Number);
   return new Date(y, m - 1, d);
 };
+
+/** Escapes text before it goes into an HTML string (e.g. SweetAlert's html). */
+export const escapeHtml = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

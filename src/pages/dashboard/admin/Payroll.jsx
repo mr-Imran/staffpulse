@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, CreditCard } from "lucide-react";
 import Swal from "sweetalert2";
 import { secureApi } from "../../../lib/api";
-import { formatDate, money, monthName } from "../../../lib/format";
+import { escapeHtml, formatDate, money, monthName } from "../../../lib/format";
 import DataTable from "../../../components/ui/DataTable";
 import PageHeader from "../../../components/shared/PageHeader";
 import PaySalaryModal from "../../../components/admin/PaySalaryModal";
@@ -32,7 +32,7 @@ export default function Payroll() {
     Swal.fire({
       icon: "success",
       title: "Salary paid",
-      html: `${money(record.amount)} paid to <b>${record.employeeName}</b> for ${monthName(record.month)} ${record.year}.<br/><small>Transaction: ${paid.transactionId}</small>`,
+      html: `${money(record.amount)} paid to <b>${escapeHtml(record.employeeName)}</b> for ${monthName(record.month)} ${record.year}.<br/><small>Transaction: ${escapeHtml(paid.transactionId)}</small>`,
       confirmButtonColor: "#0d8376",
     });
   };
