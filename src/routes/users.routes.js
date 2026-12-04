@@ -2,21 +2,33 @@ import { Router } from "express";
 import { collections } from "../db.js";
 import { verifyToken, verifyAdmin, verifyHR } from "../middleware/auth.js";
 import { toObjectId } from "../utils.js";
+import { verifyFirebaseIdToken } from "../firebase.js";
 
 const router = Router();
 
 const SELF_ROLES = ["employee", "hr"];
 
+// Defaults for social sign-ups, which don't fill in the registration form.
+const SOCIAL_DEFAULTS = { designation: "Junior Associate", salary: 25000 };
+
 /**
- * POST /users
- * Saves a user after registration or social login. Existing users are left
- * untouched, so a social login never overwrites a registered profile.
- * Admin can't be chosen here; social sign-ups default to employee.
+ * POST /users  { idToken, name, photo, role, designation, bank_account_no, salary }
+ * Saves a user after registration or social login. The email comes from the
+ * verified Firebase ID token. Existing users are left untouched, so a social
+ * login never overwrites a registered profile. Admin can't be chosen here;
+ * social sign-ups are employees with default designation and salary.
  */
 router.post("/users", async (req, res) => {
   const body = req.body || {};
-  const email = body.email?.toLowerCase();
-  if (!email) return res.status(400).send({ message: "Email is required" });
+  let firebaseUser;
+  try {
+    firebaseUser = await verifyFirebaseIdToken(body.idToken || "");
+  } catch {
+    return res.status(401).send({ message: "Invalid or expired login. Please sign in again." });
+  }
+  const email = firebaseUser.email?.toLowerCase();
+  if (!email) return res.status(400).send({ message: "This account has no email address" });
+  const isSocial = firebaseUser.firebase?.sign_in_provider !== "password";
 
   const { users } = await collections();
   const existing = await users.findOne({ email });
@@ -24,13 +36,13 @@ router.post("/users", async (req, res) => {
 
   const salary = Number(body.salary);
   const doc = {
-    name: body.name || "",
+    name: body.name || firebaseUser.name || "",
     email,
-    photo: body.photo || "",
-    role: SELF_ROLES.includes(body.role) ? body.role : "employee",
-    designation: body.designation || "",
-    bank_account_no: body.bank_account_no || "",
-    salary: Number.isFinite(salary) && salary > 0 ? salary : 0,
+    photo: body.photo || firebaseUser.picture || "",
+    role: !isSocial && SELF_ROLES.includes(body.role) ? body.role : "employee",
+    designation: body.designation || (isSocial ? SOCIAL_DEFAULTS.designation : ""),
+    bank_account_no: body.bank_account_no || (isSocial ? `SP-${firebaseUser.uid.slice(0, 10).toUpperCase()}` : ""),
+    salary: Number.isFinite(salary) && salary > 0 ? salary : isSocial ? SOCIAL_DEFAULTS.salary : 0,
     isVerified: false,
     isFired: false,
     createdAt: new Date(),
