@@ -1,3 +1,9 @@
+import HeroSlider from "../components/home/HeroSlider";
+
 export default function Home() {
-  return <section className="container-x py-20" />;
+  return (
+    <>
+      <HeroSlider />
+    </>
+  );
 }

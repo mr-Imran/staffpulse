@@ -106,3 +106,18 @@
   display: block;
   width: 100%;
 }
+
+/* Hero slider pagination dots */
+.hero-swiper .swiper-pagination-bullet {
+  background: #ffffff;
+  opacity: 0.35;
+}
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 1.5rem;
+  border-radius: 9999px;
+  background: #2dc0aa;
+  opacity: 1;
+}
+.hero-swiper .swiper-pagination {
+  bottom: 1.75rem !important;
+}
