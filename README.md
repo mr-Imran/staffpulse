@@ -8,7 +8,7 @@ Built with Express 5, MongoDB, JWT and Stripe.
 
 ```bash
 npm install
-cp .env.example .env   # fill in MongoDB URI, JWT secret, Stripe key, client URLs
+cp .env.example .env   # fill in MongoDB URI, Firebase project id, JWT secret, Stripe key, client URLs
 npm run dev
 ```
 
@@ -26,6 +26,8 @@ npm run make-admin -- admin@example.com
 | hr | Chosen at sign-up, or promoted by the admin |
 | admin | Only through `npm run make-admin` |
 
+The client signs in with Firebase, then sends the Firebase ID token to `/jwt`. The server verifies it against Google's public keys (only `FIREBASE_PROJECT_ID` is needed, no service account), so a token can only be issued for the signed-in account.
+
 Protected routes take `Authorization: Bearer <token>`. A missing or invalid token gets **401**; a wrong role or a fired account gets **403**. Roles are re-checked against the database on every request, so promotions and firings apply at once.
 
 ## Endpoints
@@ -33,8 +35,8 @@ Protected routes take `Authorization: Bearer <token>`. A missing or invalid toke
 ### Auth and users
 | Method | Path | Access | Purpose |
 | --- | --- | --- | --- |
-| POST | `/jwt` | public | Issue a token `{ email }`; refused for fired users |
-| POST | `/users` | public | Save a new user (existing users are left untouched) |
+| POST | `/jwt` | Firebase user | `{ idToken }` → API token with email and role; refused for fired users |
+| POST | `/users` | Firebase user | `{ idToken, ...profile }`; saves a new user, existing users are left untouched |
 | GET | `/users/me` | any logged-in | Own profile |
 | GET | `/users/role/:email` | self | `{ role, isFired }` |
 
@@ -73,6 +75,7 @@ Protected routes take `Authorization: Bearer <token>`. A missing or invalid toke
 | Method | Path | Purpose |
 | --- | --- | --- |
 | POST | `/messages` | Contact Us `{ name?, email, message }` |
+| GET | `/stats` | Live numbers for the home page |
 
 ## Deploy
 
