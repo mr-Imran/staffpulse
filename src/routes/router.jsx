@@ -4,6 +4,7 @@ import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home";
 import Register from "../pages/auth/Register";
 import Login from "../pages/auth/Login";
+import GuestRoute from "./GuestRoute";
 
 export const router = createBrowserRouter([
   {
@@ -14,8 +15,8 @@ export const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           { index: true, element: <Home /> },
-          { path: "login", element: <Login /> },
-          { path: "register", element: <Register /> },
+          { path: "login", element: <GuestRoute><Login /></GuestRoute> },
+          { path: "register", element: <GuestRoute><Register /></GuestRoute> },
         ],
       },
     ],
