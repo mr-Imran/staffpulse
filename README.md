@@ -13,7 +13,7 @@ Employee management for a growing company: employees log their work, HR verifies
 | --- | --- |
 | **Live site** | https://staffpulse-client.vercel.app |
 | **Live API** | https://staffpulse-server.vercel.app |
-| **Admin email** | ADMIN_EMAIL_HERE |
+| **Admin email** | webxcloud.bd@gmail.com |
 | **Admin password** | ADMIN_PASSWORD_HERE |
 
 ## Run locally

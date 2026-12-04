@@ -7,7 +7,7 @@ StaffPulse is an employee management web app for a growing company. Employees lo
 | | |
 | --- | --- |
 | **Live site** | https://staffpulse-client.vercel.app |
-| **Admin email** | ADMIN_EMAIL_HERE |
+| **Admin email** | webxcloud.bd@gmail.com |
 | **Admin password** | ADMIN_PASSWORD_HERE |
 | **Live API** | https://staffpulse-server.vercel.app |
 | **Repository** | https://github.com/mr-Imran/staffpulse |
