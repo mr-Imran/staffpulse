@@ -6,10 +6,11 @@ StaffPulse is an employee management web app for a growing company. Employees lo
 
 | | |
 | --- | --- |
-| **Live site** | https://YOUR-LIVE-SITE-URL |
+| **Live site** | https://staffpulse-client.vercel.app |
 | **Admin email** | ADMIN_EMAIL_HERE |
 | **Admin password** | ADMIN_PASSWORD_HERE |
-| **Server repository** | https://github.com/mr-Imran/staffpulse-server |
+| **Live API** | https://staffpulse-server.vercel.app |
+| **Repository** | https://github.com/mr-Imran/staffpulse |
 
 > Stripe runs in test mode. Pay salaries with card `4242 4242 4242 4242`, any future expiry date and any CVC.
 

@@ -11,7 +11,8 @@ Employee management for a growing company: employees log their work, HR verifies
 
 | | |
 | --- | --- |
-| **Live site** | https://YOUR-LIVE-SITE-URL |
+| **Live site** | https://staffpulse-client.vercel.app |
+| **Live API** | https://staffpulse-server.vercel.app |
 | **Admin email** | ADMIN_EMAIL_HERE |
 | **Admin password** | ADMIN_PASSWORD_HERE |
 
@@ -40,4 +41,4 @@ npm run make-admin -- you@example.com
 
 ## Deploying from this repo
 
-Create two projects on your host from this same repository and set each one's root directory: `staffpulse-server` for the API and `staffpulse-client` for the website. Both folders already contain their hosting config.
+Both are deployed on Vercel. To redeploy, run `vercel deploy --prod` inside each folder. To set up from scratch, create two projects on your host from this same repository and set each one's root directory: `staffpulse-server` for the API and `staffpulse-client` for the website. Both folders already contain their hosting config.
