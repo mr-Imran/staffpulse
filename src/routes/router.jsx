@@ -8,6 +8,8 @@ import GuestRoute from "./GuestRoute";
 import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Overview from "../pages/dashboard/Overview";
+import RoleRoute from "./RoleRoute";
+import WorkSheet from "../pages/dashboard/employee/WorkSheet";
 
 export const router = createBrowserRouter([
   {
@@ -29,7 +31,11 @@ export const router = createBrowserRouter([
             <DashboardLayout />
           </PrivateRoute>
         ),
-        children: [{ index: true, element: <Overview /> }],
+        children: [
+          { index: true, element: <Overview /> },
+          // Employee
+          { path: "work-sheet", element: <RoleRoute allow={["employee"]}><WorkSheet /></RoleRoute> },
+        ],
       },
     ],
   },
