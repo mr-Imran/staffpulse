@@ -5,6 +5,9 @@ import Home from "../pages/Home";
 import Register from "../pages/auth/Register";
 import Login from "../pages/auth/Login";
 import GuestRoute from "./GuestRoute";
+import PrivateRoute from "./PrivateRoute";
+import DashboardLayout from "../layouts/DashboardLayout";
+import Overview from "../pages/dashboard/Overview";
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +21,15 @@ export const router = createBrowserRouter([
           { path: "login", element: <GuestRoute><Login /></GuestRoute> },
           { path: "register", element: <GuestRoute><Register /></GuestRoute> },
         ],
+      },
+      {
+        path: "dashboard",
+        element: (
+          <PrivateRoute>
+            <DashboardLayout />
+          </PrivateRoute>
+        ),
+        children: [{ index: true, element: <Overview /> }],
       },
     ],
   },
