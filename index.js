@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import authRoutes from "./src/routes/auth.routes.js";
+import usersRoutes from "./src/routes/users.routes.js";
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -24,6 +25,7 @@ app.get("/", (_req, res) => {
 });
 
 app.use(authRoutes);
+app.use(usersRoutes);
 
 // 404 + error handlers
 app.use((_req, res) => res.status(404).send({ message: "Route not found" }));
