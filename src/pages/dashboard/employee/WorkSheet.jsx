@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { secureApi } from "../../../lib/api";
 import { formatDay, toYMD } from "../../../lib/format";
@@ -11,6 +11,7 @@ import SelectField from "../../../components/form/SelectField";
 import DataTable from "../../../components/ui/DataTable";
 import PageHeader from "../../../components/shared/PageHeader";
 import Spinner from "../../../components/ui/Spinner";
+import EditWorkModal from "../../../components/work/EditWorkModal";
 
 export const WORKS_KEY = ["works", "me"];
 
@@ -19,6 +20,7 @@ export default function WorkSheet() {
   const [task, setTask] = useState("");
   const [hours, setHours] = useState("");
   const [date, setDate] = useState(() => new Date());
+  const [editing, setEditing] = useState(null);
 
   const { data: works = [], isPending } = useQuery({
     queryKey: WORKS_KEY,
@@ -36,6 +38,22 @@ export default function WorkSheet() {
       setDate(new Date());
     },
     onError: (err) => toast.error(getErrorMessage(err)),
+  });
+
+  // Removes the row at once; puts it back if the server refuses.
+  const deleteWork = useMutation({
+    mutationFn: async (id) => (await secureApi.delete(`/works/${id}`)).data,
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: WORKS_KEY });
+      const previous = queryClient.getQueryData(WORKS_KEY);
+      queryClient.setQueryData(WORKS_KEY, (old = []) => old.filter((w) => w._id !== id));
+      return { previous };
+    },
+    onSuccess: () => toast.success("Work entry deleted."),
+    onError: (err, _id, ctx) => {
+      queryClient.setQueryData(WORKS_KEY, ctx?.previous);
+      toast.error(getErrorMessage(err));
+    },
   });
 
   const handleSubmit = (e) => {
@@ -60,7 +78,28 @@ export default function WorkSheet() {
       },
       { accessorKey: "hours", header: "Hours worked", cell: ({ getValue }) => <span className="font-semibold tabular-nums">{getValue()} h</span> },
       { accessorKey: "date", header: "Date", sortingFn: "datetime", cell: ({ getValue }) => formatDay(getValue()) },
+      {
+        id: "edit",
+        header: "Edit",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <button onClick={() => setEditing(row.original)} className="rounded-lg p-2 text-ink-500 hover:bg-pulse-50 hover:text-pulse-700" aria-label="Edit entry" title="Edit">
+            <Pencil className="size-4" />
+          </button>
+        ),
+      },
+      {
+        id: "delete",
+        header: "Delete",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <button onClick={() => deleteWork.mutate(row.original._id)} className="rounded-lg p-2 text-ink-500 hover:bg-ember-400/10 hover:text-ember-600" aria-label="Delete entry" title="Delete">
+            <Trash2 className="size-4" />
+          </button>
+        ),
+      },
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
 
@@ -98,6 +137,8 @@ export default function WorkSheet() {
         emptyTitle="No work logged yet"
         emptyMessage="Use the form above to add your first entry."
       />
+
+      <EditWorkModal work={editing} onClose={() => setEditing(null)} queryKey={WORKS_KEY} />
     </>
   );
 }
