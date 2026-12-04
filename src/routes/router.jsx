@@ -18,11 +18,13 @@ import AllEmployeeList from "../pages/dashboard/admin/AllEmployeeList";
 import Payroll from "../pages/dashboard/admin/Payroll";
 import Messages from "../pages/dashboard/admin/Messages";
 import ContactUs from "../pages/ContactUs";
+import NotFound from "../pages/NotFound";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
+    errorElement: <NotFound />,
     children: [
       {
         element: <MainLayout />,
@@ -55,6 +57,7 @@ export const router = createBrowserRouter([
           { path: "messages", element: <RoleRoute allow={["admin"]}><Messages /></RoleRoute> },
         ],
       },
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);
