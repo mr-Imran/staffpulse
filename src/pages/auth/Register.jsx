@@ -33,7 +33,7 @@ const EMPTY = { name: "", email: "", password: "", role: "", designation: "", ba
 function validate(f, photo) {
   const e = {};
   if (!f.name.trim()) e.name = "Please enter your full name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) e.email = "Please enter a valid email address.";
+  if (!isEmail(f.email)) e.email = "Please enter a valid email address.";
   const pw = passwordProblem(f.password);
   if (pw) e.password = pw;
   if (!f.role) e.role = "Please choose your role.";
